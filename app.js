@@ -97,14 +97,13 @@ const tot = ING.reduce((a, x) => a + x[1], 0);
 $("#seg").innerHTML = ING.map(x => `<i style="width:${x[1] / tot * 100}%;background:${x[2]}"></i>`).join("");
 $("#ing").innerHTML = ING.map(x => `<tr><td><span class="dot" style="background:${x[2]}"></span>${x[0]}</td><td>${x[1].toFixed(1).replace(".", ",")} g (${(x[1] / tot * 100).toFixed(1).replace(".", ",")}%)</td><td>${x[3]}</td></tr>`).join("");
 
-/* 4. Ước lượng tiết kiệm chi phí & nhựa theo định mức sử dụng thực tế */
+/* 4. Ước lượng giảm rác nhựa & khối lượng vận chuyển */
 function est() {
   const g = id => Math.max(0, +$(id).value || 0);
-  const wKitchen = g("#a1"); // Số lần xịt lau bếp / tuần (~30 ml/lần lau bếp & tường bếp)
-  const dDish = g("#a2");    // Số lần rửa chén / ngày (chiết 50 ml/lần theo định mức dự án)
+  const wKitchen = g("#a1"); // Số lần xịt lau bếp / tuần (~30 ml/lần)
+  const dDish = g("#a2");    // Số lần rửa chén / ngày (chiết 50 ml/lần)
   const wFloor = g("#a3");   // Số lần lau nhà / tuần (1 viên / xô 4 lít)
 
-  // Lượng dung dịch SuCleans tiêu thụ mỗi tháng (lít)
   const kitchenLiters = (wKitchen * 4.3 * 30) / 1000;
   const dishLiters = (dDish * 30 * 50) / 1000;
   const floorBuckets = wFloor * 4.3;
@@ -112,37 +111,26 @@ function est() {
   const rawTabs = (kitchenLiters + dishLiters) / 0.5 + floorBuckets;
   const n = rawTabs === 0 ? 0 : Math.ceil(rawTabs);
   const boxes = Math.ceil(n / 6);
-  const unitPrice = Math.round(PRODUCTS[0].price / 6); // 14.833 đ / viên
-  const sucleanMonthlyCost = n * unitPrice;
 
-  // So sánh với sản phẩm thương mại ngoài thị trường theo cùng tần suất sử dụng:
-  // - Chai xịt lau bếp (500 ml ~ 34.000 đ, dùng ~30 ml/lần)
-  // - Nước rửa chén Sunlight/Mỹ Hảo (chai 750 ml ~ 32.000 đ, dùng ~20 ml/lần rửa)
-  // - Nước lau sàn Sunlight/Gift (chai 1.000 ml ~ 34.000 đ, dùng ~40 ml/xô 4L)
+  // Quy đổi tương đương vỏ chai nhựa thương mại ngoài thị trường (chai xịt 500ml, rửa chén 750ml, lau sàn 1L)
   const marketKitchenBottles = kitchenLiters / 0.5;
   const marketDishBottles = (dDish * 30 * 20) / 750;
   const marketFloorBottles = (floorBuckets * 40) / 1000;
 
-  const marketCost = Math.round(
-    marketKitchenBottles * 34000 +
-    marketDishBottles * 32000 +
-    marketFloorBottles * 34000
-  );
   const totalBottles = Math.round((marketKitchenBottles + marketDishBottles + marketFloorBottles) * 10) / 10;
-  const savedMoney = marketCost - sucleanMonthlyCost;
-
   const marketLiquidKg = marketKitchenBottles * 0.5 + marketDishBottles * 0.75 + marketFloorBottles * 1.0;
   const savedWeight = Math.max(0, marketLiquidKg - (n * 0.0123)).toFixed(1).replace(".", ",");
+  const savedPlasticGrams = Math.round(totalBottles * 42); // Trung bình ~42g nhựa HDPE/PET mỗi vỏ chai + vòi/nắp
 
-  $("#e1").innerHTML = `${n} viên<small>${n > 0 ? `mỗi tháng (~${vnd(sucleanMonthlyCost)} • khoảng ${boxes} hộp 6 viên)` : "mỗi tháng (nhập tần suất sử dụng bên trái)"}</small>`;
+  $("#e1").innerHTML = `${n} viên<small>${n > 0 ? `mỗi tháng (khoảng ${boxes} hộp giấy kraft 6 viên)` : "mỗi tháng (nhập tần suất sử dụng bên trái)"}</small>`;
   $("#e2").textContent = n > 0
-    ? `Thay thế lượng dùng tương đương ~${totalBottles.toLocaleString("vi-VN")} chai (xịt bếp 500 ml, rửa chén 750 ml, lau sàn 1 L) có tổng giá thị trường khoảng ${vnd(marketCost)}/tháng.`
-    : "Nhập số lần lau bếp, rửa chén hoặc lau nhà để ước tính chi phí và lượng nhựa giảm thải.";
+    ? `Thay thế lượng dùng tương đương ~${totalBottles.toLocaleString("vi-VN")} chai dung dịch thương mại (xịt bếp 500 ml, rửa chén 750 ml, lau sàn 1 L) mỗi tháng.`
+    : "Nhập số lần lau bếp, rửa chén hoặc lau nhà để ước tính lượng rác nhựa và khối lượng vận chuyển cắt giảm.";
 
   $("#eco").innerHTML = `
-    <div><b>${savedMoney > 0 ? "~" + vnd(savedMoney) : "0 đ"}</b><span class="note">${savedMoney > 0 ? "Tiết kiệm chi phí/tháng" : "Chênh lệch chi phí"}</span></div>
-    <div><b>${n > 0 ? "-" + savedWeight + " kg" : "0 kg"}</b><span class="note">Chất lỏng vận chuyển</span></div>
     <div><b>~${totalBottles.toLocaleString("vi-VN")} chai</b><span class="note">Vỏ nhựa (500ml–1L) giảm thải</span></div>
+    <div><b>${n > 0 ? "-" + savedPlasticGrams.toLocaleString("vi-VN") + " g" : "0 g"}</b><span class="note">Rác thải nhựa cứng/tháng</span></div>
+    <div><b>${n > 0 ? "-" + savedWeight + " kg" : "0 kg"}</b><span class="note">Chất lỏng vận chuyển</span></div>
   `;
 }
 ["#a1", "#a2", "#a3"].forEach(s => {
