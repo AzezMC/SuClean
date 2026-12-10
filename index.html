@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SuCleans — Viên nén đa dụng 3 trong 1</title>
+  <meta name="description" content="1 viên = 1 chai lau bếp: gọn hơn, rẻ hơn, ít nhựa hơn. Viên sủi 12,3g bọc màng PVA tan trong nước dùng cho lau bếp, rửa chén và lau nhà. Dự án dự thi UTC2 Innovation and Startup 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Trang chủ SuCleans">
+      <!-- Đặt file ảnh logo chữ nền trong suốt (PNG/SVG) cùng thư mục và sửa tên file ở src nếu cần -->
+      <img src="logo-wordmark.png" alt="SuCleans" class="logo-wordmark">
+    </a>
+    <nav aria-label="Điều hướng">
+      <a href="#cach-dung">Cách dùng</a>
+      <a href="#thanh-phan">Thành phần</a>
+      <a href="#du-toan">Tiết kiệm</a>
+      <a href="#dat-mua">Đặt mua</a>
+      <a href="#hoi-dap">Hỏi đáp</a>
+    </nav>
+    <a class="btn" id="cartBtn" href="#dat-mua" aria-label="Giỏ hàng">Giỏ hàng <b id="cnt">0</b></a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="badges">
+        <span class="badge">12,3 g thay 500 g dung dịch</span>
+        <span class="badge">Màng PVA tan trong nước</span>
+        <span class="badge">Hộp giấy kraft</span>
+      </div>
+      <h1>1 viên = 1 chai lau bếp.</h1>
+      <p>Gọn hơn, rẻ hơn, ít nhựa hơn. Thả nguyên viên <strong>SuCleans</strong> bọc màng PVA vào 500 ml nước ấm — không cần xé bao, dùng cho lau bếp, rửa chén và lau nhà.</p>
+      <div class="acts">
+        <button class="btn p" id="drop">Thả viên vào nước</button>
+        <a class="btn" href="#dat-mua">Đặt mua ngay</a>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="scents" role="group" aria-label="Chọn mùi tinh dầu">
+        <button type="button" data-color="#CBEAD7" data-name="Sả chanh" aria-pressed="true">🌿 Sả chanh</button>
+        <button type="button" data-color="#FBE3C6" data-name="Cam ngọt" aria-pressed="false">🍊 Cam</button>
+        <button type="button" data-color="#D7F0D3" data-name="Vỏ bưởi" aria-pressed="false">🍈 Bưởi</button>
+      </div>
+      <svg id="glass" viewBox="0 0 240 300" role="img" aria-label="Ly nước có viên sủi bọc màng PVA đang tan">
+        <defs><clipPath id="cp"><path d="M30 40H210L196 270Q195 282 183 282H57Q45 282 44 270Z"/></clipPath></defs>
+        <g clip-path="url(#cp)">
+          <rect id="water" x="20" y="90" width="200" height="200"/>
+          <g id="bub"></g>
+        </g>
+        <g id="tab">
+          <rect x="104" y="100" width="32" height="14" rx="5" fill="#F8FAF9" stroke="#CBD5E1" stroke-width="1"/>
+          <rect id="pva" x="101" y="97" width="38" height="20" rx="7"/>
+        </g>
+        <path d="M30 40H210L196 270Q195 282 183 282H57Q45 282 44 270Z" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+      <div id="msg" role="status">Chọn mùi hương và bấm “Thả viên vào nước” để mô phỏng màng PVA tan và sủi bọt.</div>
+    </div>
+  </div>
+
+  <section id="cach-dung"><div class="wrap">
+    <h2>Một viên cho ba việc trong nhà</h2>
+    <p>Pha 1 viên với 500 ml nước ấm (35–40 °C) được một chai xịt lau bếp, đồng thời chiết dùng cho rửa chén.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="use">
+      <div>
+        <div class="ratio" id="ratio"></div>
+        <div class="warn"><strong>Lưu ý an toàn:</strong> Mỗi viên sinh ≈ 1,15 lít khí CO₂ khi sủi — chờ màng tan và hết sủi bọt rồi mới đậy kín nắp chai. Không cầm viên bằng tay ướt.</div>
+      </div>
+      <div class="card">
+        <ol id="steps"></ol>
+        <p class="note" id="tip"></p>
+        <label for="vol">Lượng nước bạn định pha: <span id="volv"></span></label>
+        <input type="range" id="vol" min="0.5" max="10" step="0.5">
+        <p class="out" id="need"></p>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="thanh-phan" style="background:var(--sf)"><div class="wrap">
+    <h2>Minh bạch thành phần & Bao bì 3 lớp</h2>
+    <p>Chỉ truyền thông những thông tin có cơ sở kiểm chứng. Công thức nền tạo phản ứng sủi tự nhiên giúp viên tan nhanh mà không cần khuấy mạnh.</p>
+    <div class="seg" id="seg" aria-hidden="true"></div>
+    <table>
+      <thead><tr><th>Thành phần</th><th>Khối lượng / Tỷ lệ</th><th>Vai trò trong viên 12 g</th></tr></thead>
+      <tbody id="ing"></tbody>
+    </table>
+    <p class="note" style="margin-top:14px">Nồng độ SLS khi pha chai 500 ml chỉ còn <strong>0,40%</strong> (dưới ngưỡng khuyến nghị 1% của CIR/HERA cho sản phẩm tiếp xúc da) và trong xô lau nhà 4 lít chỉ còn <strong>0,05%</strong>. Cồn 70° (0,6–0,9 ml) chỉ làm ẩm tạm thời khi nén viên và bay hơi hoàn toàn khi sấy khô.</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="badge" style="margin-bottom:10px">Lớp 1 • Bọc từng viên</div>
+        <h3 style="font-size:20px;margin-bottom:8px">Màng PVA tan trong nước</h3>
+        <p class="note" style="margin:0">Dày ~40 µm (≈ 0,3 g), tan hết ≤ 3 phút trong nước ấm 35–40 °C. Định lượng sẵn 1 viên/lần, sạch tay, không để lại rác bao bì rắn.</p>
+      </div>
+      <div class="card">
+        <div class="badge" style="margin-bottom:10px">Lớp 2 • Chắn ẩm</div>
+        <h3 style="font-size:20px;margin-bottom:8px">Túi zip sinh học & Hút ẩm</h3>
+        <p class="note" style="margin:0">Túi lót PLA/PBAT (chuẩn EN 13432) kèm gói hút ẩm đất sét khoáng giữ viên khô ráo trong khí hậu nóng ẩm.</p>
+      </div>
+      <div class="card">
+        <div class="badge" style="margin-bottom:10px">Lớp 3 • Hộp ngoài</div>
+        <h3 style="font-size:20px;margin-bottom:8px">Hộp giấy Kraft tái chế</h3>
+        <p class="note" style="margin:0">In mực gốc nước, không dùng lọ nhựa hay màng bóng khí. Hỗ trợ chương trình đổi hộp giấy cũ lấy ưu đãi.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="du-toan"><div class="wrap">
+    <h2>So sánh chi phí & Giảm rác nhựa</h2>
+    <p>Một viên giá <strong>14.833 đ</strong> (hộp 6 viên) thay thế một chai xịt lau bếp 500 ml giá thị trường 32.000–34.000 đ (tiết kiệm 54–56%).</p>
+    <div class="use">
+      <div class="card">
+        <label for="a1">Số lần xịt lau bếp mỗi tuần</label><input id="a1" type="number" min="0" max="30" value="4">
+        <label for="a2">Số lần rửa chén mỗi ngày (chiết 50 ml/lần)</label><input id="a2" type="number" min="0" max="10" value="1">
+        <label for="a3">Số lần lau nhà mỗi tuần (1 viên/xô 4 lít)</label><input id="a3" type="number" min="0" max="30" value="2">
+      </div>
+      <div>
+        <div class="ratio" id="e1"></div>
+        <p class="note" id="e2" style="margin-top:12px"></p>
+        <div class="stat-row" id="eco"></div>
+        <a class="btn p" href="#dat-mua" style="margin-top:18px">Đặt mua theo ước lượng</a>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="dat-mua" style="background:var(--sf)"><div class="wrap">
+    <h2>Đặt mua SuCleans</h2>
+    <div class="shop">
+      <div>
+        <div id="prods"></div>
+        <form id="f" novalidate class="card" style="margin-top:24px">
+          <label for="n">Họ và tên</label><input id="n" autocomplete="name"><div class="err" id="en"></div>
+          <label for="s">Số điện thoại</label><input id="s" inputmode="tel" autocomplete="tel"><div class="err" id="es"></div>
+          <label for="d">Địa chỉ nhận hàng</label><input id="d" autocomplete="street-address"><div class="err" id="ed"></div>
+          <label for="g">Ghi chú mùi hương / giao hàng (không bắt buộc)</label><textarea id="g" rows="2" placeholder="Ví dụ: Chọn mùi Sả chanh, giao giờ hành chính..."></textarea>
+          <p class="note" style="margin-top:12px">Cam kết bảo mật: chỉ thu dữ liệu tối thiểu để giao hàng theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15. Bản demo lưu đơn trên trình duyệt.</p>
+          <button class="btn p" type="submit">Xác nhận đặt hàng</button><span class="err" id="ec" role="alert" style="margin-left:12px"></span>
+        </form>
+        <div id="done" class="ok" hidden></div>
+      </div>
+      <aside class="card" aria-live="polite">
+        <h3 style="font-size:24px;margin-bottom:10px">Giỏ hàng của bạn</h3>
+        <div id="lines"></div>
+        <div class="out" id="tot" style="margin-top:14px"></div>
+        <p class="note" style="margin-top:12px">Đổi viên bị ẩm hoặc vỡ trong 7 ngày kể từ khi nhận hàng.</p>
+      </aside>
+    </div>
+  </div></section>
+
+  <section id="hoi-dap"><div class="wrap">
+    <h2>Hỏi đáp & Tra cứu lô sản xuất</h2>
+    <div class="card" style="margin-bottom:28px">
+      <h3 style="font-size:20px;margin-bottom:6px">Tra cứu nhật ký mẻ & Kiểm soát chất lượng (QR)</h3>
+      <p class="note">Nhập mã lô in trên vỏ hộp giấy kraft (thử nhập: <code>SC-2610-01</code>) để xem kết quả bộ thử 30 phút.</p>
+      <div class="qr-bar">
+        <input id="lotIn" value="SC-2610-01" aria-label="Mã lô sản xuất">
+        <button class="btn" type="button" id="lotBtn">Tra cứu</button>
+      </div>
+      <div id="lotOut" class="note" style="margin-top:12px"></div>
+    </div>
+
+    <details><summary>Dùng được cho bề mặt nào?</summary><p>Phù hợp cho mặt bếp inox, gạch men, kính, chén bát và sàn gạch. Tránh dùng trên đá cẩm thạch và đá tự nhiên vì axit citric có thể làm mờ bề mặt đá.</p></details>
+    <details><summary>Màng bọc PVA có cần xé trước khi thả vào nước không?</summary><p>Không cần. Viên được bọc bằng màng PVA dùng cho chất tẩy rửa (dày ~40 µm), tự tan hoàn toàn trong nước ấm 35–40 °C trong vòng ≤ 3 phút, giúp sạch tay và không tạo rác bao bì.</p></details>
+    <details><summary>Có hại cho da tay không?</summary><p>Trong chai 500 ml đã pha, nồng độ chất làm sạch SLS chỉ ở mức 0,40% (an toàn dưới ngưỡng khuyến nghị 1%). Tuy nhiên nếu rửa chén số lượng nhiều hoặc da nhạy cảm, bạn vẫn nên đeo găng tay. Tránh để dính vào mắt và không trộn chung với thuốc tẩy.</p></details>
+    <details><summary>Bảo quản viên thế nào và dùng được bao lâu?</summary><p>Đậy kín nắp gài hộp giấy, kéo kín túi lót zip kèm gói hút ẩm bên trong và để nơi khô ráo. Hạn dùng lô đầu là 3 tháng; dung dịch sau khi pha nên dùng hết trong vòng 2 tuần.</p></details>
+    <details><summary>Sản phẩm đã được kiểm nghiệm độc lập chưa?</summary><p>Dự án đang trong Giai đoạn 0 (hoàn thiện mẫu dự thi UTC2 Innovation and Startup 2026), mỗi mẻ đều qua 3 cổng kiểm tra và bộ 8 phép thử nhanh 30 phút trước khi gửi kiểm nghiệm độc lập tại phòng thử nghiệm đạt chuẩn ISO/IEC 17025 ở Quý I/2027.</p></details>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><p><strong>SuCleans</strong> — Dự án dự thi UTC2 Innovation and Startup 2026. Sản phẩm mẫu thử nghiệm.</p><p id="contact"></p></div></footer>
+
+<!-- Nạp file dữ liệu trước, file xử lý logic sau -->
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
