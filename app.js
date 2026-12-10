@@ -40,7 +40,7 @@ drop.onclick = () => {
     const elapsed = Date.now() - t0;
     if (elapsed > 1400 && elapsed < 1700) msg.textContent = "2. Bẻ viên nén (nếu không vừa cổ chai)…";
     if (elapsed > 3400 && elapsed < 3700) msg.textContent = "3. Thả lần lượt từng mảnh qua cổ chai…";
-    if (elapsed > 5600 && elapsed < 5900) msg.textContent = `4. Đậy hờ nắp để thoát khí CO₂ khi viên sủi hương ${currentScent}…`;
+    if (elapsed > 5600 && elapsed < 5900) msg.textContent = `4. Đậy hờ nắp để thoát khí CO₂ khi viên đang hòa tan ${currentScent}…`;
     if (elapsed > 8500 && elapsed < 8800) msg.textContent = "5. Viên đã tan hết — vặn chặt nắp vòi xịt!";
 
     if (elapsed > 4000 && elapsed < 8500) {
