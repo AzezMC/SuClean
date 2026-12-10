@@ -30,27 +30,34 @@ document.querySelectorAll(".scents button").forEach(btn => {
 drop.onclick = () => {
   glass.classList.remove("go"); bub.textContent = ""; clearInterval(iv);
   document.documentElement.style.setProperty("--wt2", scentColor);
+
+  // Tự động cuộn mượt để khung chai xịt và dòng chữ nằm gọn giữa màn hình điện thoại
+  const demoBox = glass.closest(".box") || glass;
+  demoBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
   if (calm) { glass.classList.add("go"); msg.textContent = `Chai xịt ${currentScent} 500 ml đã sẵn sàng.`; return; }
   void glass.getBoundingClientRect();
   glass.classList.add("go"); drop.textContent = "Thử lại"; drop.disabled = true;
 
+  // Mỗi bước hiển thị đúng 3.5 giây (3500 ms)
   msg.textContent = "1. Vặn mở nắp vòi xịt chai 500 ml nước ấm…";
   const t0 = Date.now();
   iv = setInterval(() => {
     const elapsed = Date.now() - t0;
-    if (elapsed > 1400 && elapsed < 1700) msg.textContent = "2. Bẻ viên nén (nếu không vừa cổ chai)…";
-    if (elapsed > 3400 && elapsed < 3700) msg.textContent = "3. Thả vào nước…";
-    if (elapsed > 5600 && elapsed < 5900) msg.textContent = `4. Đậy hờ nắp thoát khí CO₂ khi viên ${currentScent} đang hòa tan…`;
-    if (elapsed > 8500 && elapsed < 8800) msg.textContent = "5. Viên đã tan hết — vặn chặt nắp vòi xịt!";
+    if (elapsed >= 3500 && elapsed < 3700) msg.textContent = "2. Bẻ viên nén (nếu không vừa cổ chai)…";
+    if (elapsed >= 7000 && elapsed < 7200) msg.textContent = "3. Thả vào nước…";
+    if (elapsed >= 10500 && elapsed < 10700) msg.textContent = `4. Đậy hờ nắp thoát khí CO₂ khi viên ${currentScent} đang hòa tan…`;
+    if (elapsed >= 14000 && elapsed < 14200) msg.textContent = "5. Viên đã tan hết — vặn chặt nắp vòi xịt!";
 
-    if (elapsed > 4000 && elapsed < 8500) {
+    // Sủi bọt khí CO2 trong suốt Bước 4 (từ 10.3s đến 14s)
+    if (elapsed > 10300 && elapsed < 14000) {
       const c = document.createElementNS(NS, "circle");
       c.setAttribute("cx", 88 + Math.random() * 64); c.setAttribute("cy", 332); c.setAttribute("r", 2 + Math.random() * 4);
       c.setAttribute("fill", "none"); c.setAttribute("stroke", "#fff"); c.setAttribute("stroke-width", "1.5");
       c.setAttribute("class", "bb"); c.style.setProperty("--d", (0.8 + Math.random() * 1.1) + "s");
       bub.appendChild(c); setTimeout(() => c.remove(), 2200);
     }
-    if (elapsed > 10600) {
+    if (elapsed >= 17500) {
       clearInterval(iv); drop.disabled = false;
       msg.textContent = `Hoàn tất! Chai xịt ${currentScent} 500 ml (0,4% SLS) sẵn sàng sử dụng.`;
     }

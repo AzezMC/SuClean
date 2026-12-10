@@ -91,47 +91,49 @@ nav a:hover { color: var(--ink); }
 .scents button { font: 500 13px "Be Vietnam Pro", sans-serif; padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--ln); background: var(--bg); color: var(--ink); cursor: pointer; }
 .scents button[aria-pressed="true"] { border-color: var(--fz); background: var(--wt); color: var(--onlm); font-weight: 600; }#glass { width: min(100%, 250px); height: auto; }
 
-#glass { width: min(100%, 250px); height: auto; }
+#glass { width: min(100%, 250px); height: auto; scroll-margin-top: 90px; }
 #water { fill: var(--wt); transition: fill 0.25s ease-out; }
-.go #water { fill: var(--wt2); transition: fill 5.2s linear 3.4s; }
-/* 1. Đầu vòi xịt: Vặn mở -> Đậy hờ thoát CO2 -> Vặn chặt lại (từ 74% đến 90%) */
+/* Nước đổi màu suốt Bước 4 (từ 60% đến 80%) */
+.go #water { fill: var(--wt2); transition: fill 3.5s linear 10.5s; }
+
+/* 1. Vòi xịt: Bước 1 mở (0-20%) -> Bước 2-3 giữ mở (20-60%) -> Bước 4 đậy hờ (60-80%) -> Bước 5 vặn chặt (80-100%) */
 #nozzle { transform-origin: 120px 130px; transform: translate(0, 0) rotate(0deg); }
-.go #nozzle { animation: nozzle-flow 11.5s ease-in-out forwards; }
+.go #nozzle { animation: nozzle-flow 17.5s ease-in-out forwards; }
 @keyframes nozzle-flow {
   0% { transform: translate(0, 0) rotate(0deg); }
-  5% { transform: translate(0, -8px) rotate(-14deg); }
-  12%, 48% { transform: translate(62px, -18px) rotate(24deg); }
-  54%, 74% { transform: translate(0, -9px) rotate(-6deg); }
+  6% { transform: translate(0, -8px) rotate(-14deg); }
+  16%, 58% { transform: translate(62px, -18px) rotate(24deg); }
+  63%, 80% { transform: translate(0, -9px) rotate(-6deg); }
   88%, 100% { transform: translate(0, 0) rotate(0deg); }
 }
 
-/* 2. Bẻ viên nén và thả từng mảnh vào chai */
+/* 2. Bẻ viên nén ở Bước 2 (20-40%) & thả từng mảnh vào nước ở Bước 3 (40-60%) */
 #half-l, #half-r { transform-origin: 120px 31px; }
-.go #half-l { animation: piece-l 11.5s ease-in-out forwards; }
-.go #half-r { animation: piece-r 11.5s ease-in-out forwards; }
+.go #half-l { animation: piece-l 17.5s ease-in-out forwards; }
+.go #half-r { animation: piece-r 17.5s ease-in-out forwards; }
 
 @keyframes piece-l {
-  0%, 11% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
-  17%, 29% { transform: translate(-11px, -4px) rotate(-25deg); opacity: 1; }
-  32% { transform: translate(2px, 0) rotate(12deg); opacity: 1; }
-  40% { transform: translate(2px, 292px) rotate(15deg) scale(1); opacity: 1; }
-  76%, 100% { transform: translate(2px, 292px) rotate(15deg) scale(0.05); opacity: 0.1; }
+  0%, 19% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  24%, 39% { transform: translate(-11px, -4px) rotate(-25deg); opacity: 1; }
+  41% { transform: translate(2px, 0) rotate(12deg); opacity: 1; }
+  49% { transform: translate(2px, 292px) rotate(15deg) scale(1); opacity: 1; }
+  78%, 100% { transform: translate(2px, 292px) rotate(15deg) scale(0.05); opacity: 0.1; }
 }
 
 @keyframes piece-r {
-  0%, 11% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
-  17%, 37% { transform: translate(11px, -4px) rotate(25deg); opacity: 1; }
-  40% { transform: translate(-2px, 0) rotate(-12deg); opacity: 1; }
-  48% { transform: translate(-2px, 292px) rotate(-15deg) scale(1); opacity: 1; }
-  76%, 100% { transform: translate(-2px, 292px) rotate(-15deg) scale(0.05); opacity: 0.1; }
+  0%, 19% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  24%, 49% { transform: translate(11px, -4px) rotate(25deg); opacity: 1; }
+  51% { transform: translate(-2px, 0) rotate(-12deg); opacity: 1; }
+  59% { transform: translate(-2px, 292px) rotate(-15deg) scale(1); opacity: 1; }
+  78%, 100% { transform: translate(-2px, 292px) rotate(-15deg) scale(0.05); opacity: 0.1; }
 }
 
-/* Màng PVA tan dần khi chạm nước ấm */
+/* Màng PVA tan dần trong Bước 4 */
 .pva-film { fill: none; stroke: #ffffff; stroke-width: 2; stroke-dasharray: 3 2; opacity: 0.9; }
-.go .pva-film { animation: pva-melt 6s linear forwards; }
+.go .pva-film { animation: pva-melt 14s linear forwards; }
 @keyframes pva-melt {
-  0%, 42% { opacity: 0.9; }
-  68%, 100% { opacity: 0; }
+  0%, 58% { opacity: 0.9; }
+  76%, 100% { opacity: 0; }
 }
 
 .bb { animation: rise var(--d) ease-in forwards; }
