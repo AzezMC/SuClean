@@ -38,7 +38,7 @@ drop.onclick = () => {
   const t0 = Date.now();
   iv = setInterval(() => {
     const elapsed = Date.now() - t0;
-    if (elapsed > 1300 && elapsed < 1600) msg.textContent = "2. Bẻ đôi viên nén SuClean (12,3 g)…";
+    if (elapsed > 1300 && elapsed < 1600) msg.textContent = "2. Bẻ viên nén SuClean (12,3 g)…";
     if (elapsed > 2200 && elapsed < 2500) msg.textContent = "3. Thả lần lượt từng mảnh qua cổ chai…";
     if (elapsed > 4400 && elapsed < 4700) msg.textContent = `4. Đậy hờ nắp để thoát khí CO₂ khi viên sủi hương ${currentScent}…`;
     if (elapsed > 7800 && elapsed < 8100) msg.textContent = "5. Viên đã tan hết — vặn chặt nắp vòi xịt!";
