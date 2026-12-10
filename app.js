@@ -97,47 +97,67 @@ const tot = ING.reduce((a, x) => a + x[1], 0);
 $("#seg").innerHTML = ING.map(x => `<i style="width:${x[1] / tot * 100}%;background:${x[2]}"></i>`).join("");
 $("#ing").innerHTML = ING.map(x => `<tr><td><span class="dot" style="background:${x[2]}"></span>${x[0]}</td><td>${x[1].toFixed(1).replace(".", ",")} g (${(x[1] / tot * 100).toFixed(1).replace(".", ",")}%)</td><td>${x[3]}</td></tr>`).join("");
 
-/* 4. Ước lượng giảm rác nhựa & khối lượng vận chuyển */
-function est() {
-  const g = id => Math.max(0, +$(id).value || 0);
-  const wKitchen = g("#a1"); // Số lần xịt lau bếp / tuần (~30 ml/lần)
-  const dDish = g("#a2");    // Số lần rửa chén / ngày (chiết 50 ml/lần)
-  const wFloor = g("#a3");   // Số lần lau nhà / tuần (1 viên / xô 4 lít)
+/* 4. Mô phỏng tác động giảm rác nhựa & vận chuyển theo quy mô */
+const fmtMass = kg => {
+  if (kg <= 0) return "0 g";
+  if (kg < 1) return Math.round(kg * 1000).toLocaleString("vi-VN") + " g";
+  if (kg < 1000) return kg.toLocaleString("vi-VN", { maximumFractionDigits: 1 }) + " kg";
+  return (kg / 1000).toLocaleString("vi-VN", { maximumFractionDigits: 2 }) + " tấn";
+};
 
-  const kitchenLiters = (wKitchen * 4.3 * 30) / 1000;
-  const dishLiters = (dDish * 30 * 50) / 1000;
-  const floorBuckets = wFloor * 4.3;
+const rangeEl = $("#tabRange"), numEl = $("#tabNum");
 
-  const rawTabs = (kitchenLiters + dishLiters) / 0.5 + floorBuckets;
-  const n = rawTabs === 0 ? 0 : Math.ceil(rawTabs);
+function setScale(max, step) {
+  rangeEl.max = max;
+  rangeEl.step = step;
+  document.querySelectorAll(".scale-tabs button").forEach(b => {
+    b.classList.toggle("on", Number(b.dataset.max) === Number(max));
+  });
+}
+
+function est(val) {
+  const n = Math.max(0, Math.min(10000000, Math.round(Number(val) || 0)));
+  numEl.value = n;
+  rangeEl.value = Math.min(Number(rangeEl.max), n);
+
+  document.querySelectorAll(".presets button").forEach(b => {
+    b.classList.toggle("on", Number(b.dataset.v) === n);
+  });
+
   const boxes = Math.ceil(n / 6);
+  const plasticKg = n * 0.042;
+  const liquidKg = n * (0.5 - 0.0123);
 
-  // Quy đổi tương đương vỏ chai nhựa thương mại ngoài thị trường (chai xịt 500ml, rửa chén 750ml, lau sàn 1L)
-  const marketKitchenBottles = kitchenLiters / 0.5;
-  const marketDishBottles = (dDish * 30 * 20) / 750;
-  const marketFloorBottles = (floorBuckets * 40) / 1000;
-
-  const totalBottles = Math.round((marketKitchenBottles + marketDishBottles + marketFloorBottles) * 10) / 10;
-  const marketLiquidKg = marketKitchenBottles * 0.5 + marketDishBottles * 0.75 + marketFloorBottles * 1.0;
-  const savedWeight = Math.max(0, marketLiquidKg - (n * 0.0123)).toFixed(1).replace(".", ",");
-  const savedPlasticGrams = Math.round(totalBottles * 42); // Trung bình ~42g nhựa HDPE/PET mỗi vỏ chai + vòi/nắp
-
-  $("#e1").innerHTML = `${n} viên<small>${n > 0 ? `mỗi tháng (khoảng ${boxes} hộp giấy kraft 6 viên)` : "mỗi tháng (nhập tần suất sử dụng bên trái)"}</small>`;
+  $("#e1").innerHTML = `${n.toLocaleString("vi-VN")} viên<small>${n > 0 ? `tương đương ${boxes.toLocaleString("vi-VN")} hộp giấy kraft 6 viên` : "nhập số viên hoặc chọn quy mô bên trái"}</small>`;
   $("#e2").textContent = n > 0
-    ? `Thay thế lượng dùng tương đương ~${totalBottles.toLocaleString("vi-VN")} chai dung dịch thương mại (xịt bếp 500 ml, rửa chén 750 ml, lau sàn 1 L) mỗi tháng.`
-    : "Nhập số lần lau bếp, rửa chén hoặc lau nhà để ước tính lượng rác nhựa và khối lượng vận chuyển cắt giảm.";
+    ? `Thay thế trực tiếp ${n.toLocaleString("vi-VN")} chai dung dịch pha sẵn (500 ml) — không phát sinh vỏ nhựa dùng một lần.`
+    : "Nhập số lượng viên bất kỳ để mô phỏng lượng vỏ chai nhựa và chất lỏng vận chuyển cắt giảm.";
 
   $("#eco").innerHTML = `
-    <div><b>~${totalBottles.toLocaleString("vi-VN")} chai</b><span class="note">Vỏ nhựa (500ml–1L) giảm thải</span></div>
-    <div><b>${n > 0 ? "-" + savedPlasticGrams.toLocaleString("vi-VN") + " g" : "0 g"}</b><span class="note">Rác thải nhựa cứng/tháng</span></div>
-    <div><b>${n > 0 ? "-" + savedWeight + " kg" : "0 kg"}</b><span class="note">Chất lỏng vận chuyển</span></div>
+    <div><b>${n.toLocaleString("vi-VN")} chai</b><span class="note">Vỏ nhựa 500 ml giảm thải</span></div>
+    <div><b>${n > 0 ? "-" + fmtMass(plasticKg) : "0 g"}</b><span class="note">Rác thải nhựa cứng</span></div>
+    <div><b>${n > 0 ? "-" + fmtMass(liquidKg) : "0 kg"}</b><span class="note">Chất lỏng vận chuyển</span></div>
   `;
 }
-["#a1", "#a2", "#a3"].forEach(s => {
-  $(s).oninput = est;
-  $(s).onchange = est;
+
+numEl.oninput = e => est(e.target.value);
+rangeEl.oninput = e => est(e.target.value);
+
+document.querySelectorAll(".scale-tabs button").forEach(b => {
+  b.onclick = () => {
+    setScale(b.dataset.max, b.dataset.step);
+    est(b.dataset.def);
+  };
 });
-est();
+
+document.querySelectorAll(".presets button").forEach(b => {
+  b.onclick = () => {
+    setScale(b.dataset.max, b.dataset.step);
+    est(b.dataset.v);
+  };
+});
+
+est(4);
 
 /* 5. Giỏ hàng & Đặt mua */
 $("#prods").innerHTML = PRODUCTS.map(p => `<div class="prod"><div><h3 style="font-size:21px">${p.name}</h3><div class="note">${p.desc}</div><strong style="display:inline-block;margin-top:4px">${vnd(p.price)}</strong></div><div class="qty"><button type="button" data-k="${p.id}" data-d="-1" aria-label="Bớt ${p.name}">−</button><span id="q${p.id}" aria-live="polite">0</span><button type="button" data-k="${p.id}" data-d="1" aria-label="Thêm ${p.name}">+</button></div></div>`).join("");

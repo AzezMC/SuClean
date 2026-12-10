@@ -24,10 +24,16 @@
       <a href="#dat-mua">Đặt mua</a>
       <a href="#hoi-dap">Hỏi đáp</a>
     </nav>
-    <a class="btn" id="cartBtn" href="#dat-mua" aria-label="Giỏ hàng">Giỏ hàng <b id="cnt">0</b></a>
-      <div style="display: flex; align-items: center; gap: 8px;">
-        <button type="button" class="btn" id="themeBtn" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện Sáng / Tối">🌙</button>
-      </div>
+    <div class="header-actions">
+      <a class="icon-btn" id="cartBtn" href="#dat-mua" aria-label="Giỏ hàng" title="Giỏ hàng">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <b id="cnt">0</b>
+      </a>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện Sáng / Tối">🌙</button>
+    </div>
   </div>
 </header>
 
@@ -152,19 +158,32 @@
   </div></section>
 
   <section id="du-toan"><div class="wrap">
-    <h2>Ước tính giảm rác nhựa & Vận chuyển</h2>
-    <p>Mỗi viên nén <strong>SuCleans</strong> nặng <strong>12,3 g</strong> thay thế từ 500 ml đến 4 lít dung dịch pha sẵn — giúp cắt giảm đáng kể vỏ chai nhựa dùng một lần và khí thải vận chuyển chất lỏng.</p>
+    <h2>Mô phỏng tác động giảm rác nhựa</h2>
+    <p>Mỗi viên nén <strong>SuCleans</strong> nặng <strong>12,3 g</strong> thay thế một chai dung dịch 500 ml pha sẵn — chọn quy mô hoặc nhập số lượng viên bất kỳ để xem lượng rác nhựa và chất lỏng vận chuyển cắt giảm.</p>
     <div class="use">
       <div class="card">
-        <label for="a1">Số lần xịt lau bếp mỗi tuần</label><input id="a1" type="number" min="0" max="30" value="3">
-        <label for="a2">Số lần rửa chén mỗi ngày (chiết 50 ml/lần)</label><input id="a2" type="number" min="0" max="10" value="1">
-        <label for="a3">Số lần lau nhà mỗi tuần (1 viên/xô 4 lít)</label><input id="a3" type="number" min="0" max="30" value="2">
+        <label for="tabNum">Số lượng viên SuCleans sử dụng</label>
+        <input id="tabNum" type="number" min="0" max="1000000" value="4">
+        <input id="tabRange" type="range" min="0" max="100" step="1" value="4" style="margin-top:12px" aria-label="Thanh trượt số viên">
+
+        <div class="scale-tabs" role="group" aria-label="Chọn quy mô thanh trượt">
+          <button type="button" data-max="100" data-step="1" data-def="4" class="on">Hộ gia đình</button>
+          <button type="button" data-max="1000" data-step="10" data-def="200">Quán ăn</button>
+          <button type="button" data-max="3000" data-step="50" data-def="1000">Nhà hàng</button>
+          <button type="button" data-max="10000" data-step="100" data-def="5000">Cộng đồng</button>
+        </div>
+
+        <div class="presets">
+          <button type="button" data-v="4" data-max="100" data-step="1">1 hộ / tháng (4)</button>
+          <button type="button" data-v="48" data-max="100" data-step="1">1 hộ / năm (48)</button>
+          <button type="button" data-v="500" data-max="1000" data-step="10">Quán ăn / tháng (500)</button>
+        </div>
       </div>
       <div>
         <div class="ratio" id="e1"></div>
         <p class="note" id="e2" style="margin-top:12px"></p>
         <div class="stat-row" id="eco"></div>
-        <a class="btn p" href="#dat-mua" style="margin-top:18px">Đặt mua theo ước lượng</a>
+        <a class="btn p" href="#dat-mua" style="margin-top:18px">Đặt mua ngay</a>
       </div>
     </div>
   </div></section>
