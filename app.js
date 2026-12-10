@@ -38,19 +38,19 @@ drop.onclick = () => {
   const t0 = Date.now();
   iv = setInterval(() => {
     const elapsed = Date.now() - t0;
-    if (elapsed > 1300 && elapsed < 1600) msg.textContent = "2. Bẻ viên nén SuClean (12,3 g)…";
-    if (elapsed > 2200 && elapsed < 2500) msg.textContent = "3. Thả lần lượt từng mảnh qua cổ chai…";
-    if (elapsed > 4400 && elapsed < 4700) msg.textContent = `4. Đậy hờ nắp để thoát khí CO₂ khi viên sủi hương ${currentScent}…`;
-    if (elapsed > 7800 && elapsed < 8100) msg.textContent = "5. Viên đã tan hết — vặn chặt nắp vòi xịt!";
+    if (elapsed > 1400 && elapsed < 1700) msg.textContent = "2. Bẻ viên nén (nếu không vừa cổ chai)…";
+    if (elapsed > 3400 && elapsed < 3700) msg.textContent = "3. Thả lần lượt từng mảnh qua cổ chai…";
+    if (elapsed > 5600 && elapsed < 5900) msg.textContent = `4. Đậy hờ nắp để thoát khí CO₂ khi viên sủi hương ${currentScent}…`;
+    if (elapsed > 8500 && elapsed < 8800) msg.textContent = "5. Viên đã tan hết — vặn chặt nắp vòi xịt!";
 
-    if (elapsed > 3100 && elapsed < 7800) {
+    if (elapsed > 4000 && elapsed < 8500) {
       const c = document.createElementNS(NS, "circle");
       c.setAttribute("cx", 88 + Math.random() * 64); c.setAttribute("cy", 332); c.setAttribute("r", 2 + Math.random() * 4);
       c.setAttribute("fill", "none"); c.setAttribute("stroke", "#fff"); c.setAttribute("stroke-width", "1.5");
       c.setAttribute("class", "bb"); c.style.setProperty("--d", (0.8 + Math.random() * 1.1) + "s");
       bub.appendChild(c); setTimeout(() => c.remove(), 2200);
     }
-    if (elapsed > 8800) {
+    if (elapsed > 10600) {
       clearInterval(iv); drop.disabled = false;
       msg.textContent = `Hoàn tất! Chai xịt ${currentScent} 500 ml (0,4% SLS) sẵn sàng sử dụng.`;
     }
