@@ -2,7 +2,7 @@ const $ = s => document.querySelector(s), vnd = n => n.toLocaleString("vi-VN") +
 let cart = { a: 0, b: 0, c: 0 };
 try { cart = Object.assign(cart, JSON.parse(localStorage.getItem("cart")) || {}); } catch (e) {}
 
-/* 1. Demo viên tan & chọn mùi */
+/* 1. Demo quy trình 5 bước pha chai xịt 500 ml */
 const glass = $("#glass"), bub = $("#bub"), msg = $("#msg"), drop = $("#drop"), NS = "http://www.w3.org/2000/svg";
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 let iv, currentScent = "Sả chanh", scentColor = "#CBEAD7";
@@ -17,38 +17,42 @@ document.querySelectorAll(".scents button").forEach(btn => {
     currentScent = btn.dataset.name;
     scentColor = btn.dataset.color;
 
-    // Reset ly về nước ấm trong suốt để chờ người dùng bấm thả viên
     glass.classList.remove("go");
     bub.textContent = "";
     clearInterval(iv);
     drop.disabled = false;
     drop.textContent = "Thả viên vào nước";
     document.documentElement.style.setProperty("--wt2", scentColor);
-    msg.textContent = `Đã chọn hương ${currentScent}. Bấm “Thả viên vào nước” để xem viên trắng tan.`;
+    msg.textContent = `Đã chọn hương ${currentScent}. Bấm “Thả viên vào nước” để xem quy trình pha.`;
   };
 });
 
 drop.onclick = () => {
   glass.classList.remove("go"); bub.textContent = ""; clearInterval(iv);
   document.documentElement.style.setProperty("--wt2", scentColor);
-  if (calm) { glass.classList.add("go"); msg.textContent = `Dung dịch hương ${currentScent} đã sẵn sàng để dùng.`; return; }
+  if (calm) { glass.classList.add("go"); msg.textContent = `Chai xịt ${currentScent} 500 ml đã sẵn sàng.`; return; }
   void glass.getBoundingClientRect();
-  glass.classList.add("go"); drop.textContent = "Thả lại"; drop.disabled = true;
-  msg.textContent = "Màng PVA đang tan trong nước ấm (≤ 3 phút ngoài thực tế)…";
+  glass.classList.add("go"); drop.textContent = "Thử lại"; drop.disabled = true;
+
+  msg.textContent = "1. Vặn mở nắp vòi xịt chai 500 ml nước ấm…";
   const t0 = Date.now();
   iv = setInterval(() => {
     const elapsed = Date.now() - t0;
-    if (elapsed > 1800 && elapsed < 2100) msg.textContent = `Màng đã tan! Viên đang sủi bọt giải phóng tinh dầu ${currentScent}…`;
-    if (elapsed > 1200) {
+    if (elapsed > 1300 && elapsed < 1600) msg.textContent = "2. Bẻ đôi viên nén SuClean (12,3 g)…";
+    if (elapsed > 2200 && elapsed < 2500) msg.textContent = "3. Thả lần lượt từng mảnh qua cổ chai…";
+    if (elapsed > 4400 && elapsed < 4700) msg.textContent = `4. Đậy hờ nắp để thoát khí CO₂ khi viên sủi hương ${currentScent}…`;
+    if (elapsed > 7800 && elapsed < 8100) msg.textContent = "5. Viên đã tan hết — vặn chặt nắp vòi xịt!";
+
+    if (elapsed > 3100 && elapsed < 7800) {
       const c = document.createElementNS(NS, "circle");
-      c.setAttribute("cx", 70 + Math.random() * 100); c.setAttribute("cy", 262); c.setAttribute("r", 2 + Math.random() * 5);
+      c.setAttribute("cx", 88 + Math.random() * 64); c.setAttribute("cy", 332); c.setAttribute("r", 2 + Math.random() * 4);
       c.setAttribute("fill", "none"); c.setAttribute("stroke", "#fff"); c.setAttribute("stroke-width", "1.5");
-      c.setAttribute("class", "bb"); c.style.setProperty("--d", (1 + Math.random() * 1.4) + "s");
-      bub.appendChild(c); setTimeout(() => c.remove(), 2600);
+      c.setAttribute("class", "bb"); c.style.setProperty("--d", (0.8 + Math.random() * 1.1) + "s");
+      bub.appendChild(c); setTimeout(() => c.remove(), 2200);
     }
-    if (elapsed > 5600) {
+    if (elapsed > 8800) {
       clearInterval(iv); drop.disabled = false;
-      msg.textContent = `Viên đã tan hoàn toàn. Dung dịch ${currentScent} (0,4% SLS) sẵn sàng!`;
+      msg.textContent = `Hoàn tất! Chai xịt ${currentScent} 500 ml (0,4% SLS) sẵn sàng sử dụng.`;
     }
   }, 110);
 };

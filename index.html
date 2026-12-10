@@ -50,19 +50,50 @@
         <button type="button" data-color="#FBE3C6" data-name="Cam ngọt" aria-pressed="false">🍊 Cam</button>
         <button type="button" data-color="#D7F0D3" data-name="Vỏ bưởi" aria-pressed="false">🍈 Bưởi</button>
       </div>
-      <svg id="glass" viewBox="0 0 240 300" role="img" aria-label="Ly nước có viên sủi bọc màng PVA đang tan">
-        <defs><clipPath id="cp"><path d="M30 40H210L196 270Q195 282 183 282H57Q45 282 44 270Z"/></clipPath></defs>
+      <svg id="glass" viewBox="0 0 240 365" role="img" aria-label="Chai xịt lau bếp 500ml mô phỏng quy trình pha viên sủi">
+        <defs>
+          <!-- Dáng thân chai xịt lau bếp thon cao (cổ thon, vai xuôi, thân hơi eo) -->
+          <clipPath id="cp">
+            <path d="M103 130 H137 L141 154 L158 205 C163 220 164 235 162 252 L166 334 Q167 350 151 350 H89 Q73 350 74 334 L78 252 C76 235 77 220 82 205 L99 154 Z"/>
+          </clipPath>
+        </defs>
+
+        <!-- Nước & bọt sủi bên trong thân chai -->
         <g clip-path="url(#cp)">
-          <rect id="water" x="20" y="90" width="200" height="200"/>
+          <rect id="water" x="65" y="212" width="110" height="145"/>
           <g id="bub"></g>
         </g>
+
+        <!-- Viên nén chia 2 mảnh (nằm tách biệt phía trên vòi xịt để không bị che) -->
         <g id="tab">
-          <rect x="104" y="100" width="32" height="14" rx="5" fill="#F8FAF9" stroke="#CBD5E1" stroke-width="1"/>
-          <rect id="pva" x="101" y="97" width="38" height="20" rx="7"/>
+          <g id="half-l">
+            <path d="M101 24 H120 V38 H101 Q96 38 96 31 Q96 24 101 24 Z" fill="#F8FAF9" stroke="#CBD5E1" stroke-width="1"/>
+            <path class="pva-film" d="M98 21 H120 V41 H98 Q93 41 93 31 Q93 21 98 21 Z"/>
+          </g>
+          <g id="half-r">
+            <path d="M120 24 H139 Q144 24 144 31 Q144 38 139 38 H120 Z" fill="#F8FAF9" stroke="#CBD5E1" stroke-width="1"/>
+            <path class="pva-film" d="M120 21 H142 Q147 21 147 31 Q147 41 142 41 H120 Z"/>
+          </g>
         </g>
-        <path d="M30 40H210L196 270Q195 282 183 282H57Q45 282 44 270Z" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+
+        <!-- Viền thân chai & ren cổ chai -->
+        <path d="M103 130 H137 L141 154 L158 205 C163 220 164 235 162 252 L166 334 Q167 350 151 350 H89 Q73 350 74 334 L78 252 C76 235 77 220 82 205 L99 154 Z" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/>
+        <line x1="102" y1="138" x2="138" y2="138" stroke="var(--ink)" stroke-width="2.2"/>
+        <line x1="102" y1="145" x2="138" y2="145" stroke="var(--ink)" stroke-width="2.2"/>
+
+        <!-- Cụm đầu vòi xịt (bao gồm ống hút bên dưới để nhấc ra cùng nắp) -->
+        <g id="nozzle">
+          <!-- Ống dẫn dung dịch xuống đáy chai -->
+          <path d="M120 130 V260 Q120 300 128 336" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+          <!-- Cổ vặn -->
+          <rect x="100" y="108" width="40" height="22" rx="3" fill="var(--sf)" stroke="var(--ink)" stroke-width="3.2"/>
+          <!-- Đầu xịt & cò bóp hướng sang trái giống bình thực tế -->
+          <path d="M84 92 L94 84 H140 C150 84 156 92 156 102 V108 H102 V102 H84 Z" fill="var(--fz)" stroke="var(--ink)" stroke-width="3.2" stroke-linejoin="round"/>
+          <rect x="77" y="91" width="7" height="12" rx="2" fill="var(--lm)" stroke="var(--ink)" stroke-width="2.2"/>
+          <path d="M100 103 L86 126" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round"/>
+        </g>
       </svg>
-      <div id="msg" role="status">Chọn mùi hương và bấm “Thả viên vào nước” để mô phỏng màng PVA tan và sủi bọt.</div>
+      <div id="msg" role="status">Chọn mùi hương và bấm “Thả viên vào nước” để xem quy trình pha.</div>
     </div>
   </div>
 
