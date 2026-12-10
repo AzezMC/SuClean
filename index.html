@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SuCleans — Viên nén đa dụng 3 trong 1</title>
+  <title>SuClean — Viên nén đa dụng 3 trong 1</title>
   <meta name="description" content="1 viên = 1 chai lau bếp: gọn hơn, rẻ hơn, ít nhựa hơn. Viên sủi 12,3g bọc màng PVA tan trong nước dùng cho lau bếp, rửa chén và lau nhà. Dự án dự thi UTC2 Innovation and Startup 2026.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,9 +13,9 @@
 <body>
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="Trang chủ SuCleans">
-      <!-- Đặt file ảnh logo chữ nền trong suốt (PNG/SVG) cùng thư mục và sửa tên file ở src nếu cần -->
-      <img src="logo-wordmark.png" alt="SuCleans" class="logo-wordmark">
+    <a class="logo" href="#top" aria-label="Trang chủ SuClean">
+      <img src="logo-wordmark.png" alt="SuClean" class="logo-wordmark">
+      <span class="logo-sub">Viên nén đa dụng 3 trong 1</span>
     </a>
     <nav aria-label="Điều hướng">
       <a href="#cach-dung">Cách dùng</a>
@@ -25,6 +25,9 @@
       <a href="#hoi-dap">Hỏi đáp</a>
     </nav>
     <a class="btn" id="cartBtn" href="#dat-mua" aria-label="Giỏ hàng">Giỏ hàng <b id="cnt">0</b></a>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <button type="button" class="btn" id="themeBtn" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện Sáng / Tối">🌙</button>
+      </div>
   </div>
 </header>
 
@@ -37,7 +40,7 @@
         <span class="badge">Hộp giấy kraft</span>
       </div>
       <h1>1 viên = 1 chai lau bếp.</h1>
-      <p>Gọn hơn, rẻ hơn, ít nhựa hơn. Thả nguyên viên <strong>SuCleans</strong> bọc màng PVA vào 500 ml nước ấm — không cần xé bao, dùng cho lau bếp, rửa chén và lau nhà.</p>
+      <p>Gọn hơn, rẻ hơn, ít nhựa hơn. Thả nguyên viên <strong>SuClean</strong> bọc màng PVA vào 500 ml nước ấm — không cần xé bao, dùng cho lau bếp, rửa chén và lau nhà.</p>
       <div class="acts">
         <button class="btn p" id="drop">Thả viên vào nước</button>
         <a class="btn" href="#dat-mua">Đặt mua ngay</a>
@@ -93,6 +96,9 @@
           <path d="M100 103 L86 126" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round"/>
         </g>
       </svg>
+      <div class="step-dots" id="stepDots" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
       <div id="msg" role="status">Chọn mùi hương và bấm “Thả viên vào nước” để xem quy trình pha.</div>
     </div>
   </div>
@@ -147,10 +153,10 @@
 
   <section id="du-toan"><div class="wrap">
     <h2>So sánh chi phí & Giảm rác nhựa</h2>
-    <p>Một viên giá <strong>14.833 đ</strong> (hộp 6 viên) thay thế một chai xịt lau bếp 500 ml giá thị trường 32.000–34.000 đ (tiết kiệm 54–56%).</p>
+    <p>Tính toán dựa trên dung tích và giá bán phổ biến ngoài thị trường (chai xịt lau bếp 520 ml, nước rửa chén 750 ml, nước lau sàn 1 lít) so với viên nén <strong>SuClean</strong> (14.833 đ/viên).</p>
     <div class="use">
       <div class="card">
-        <label for="a1">Số lần xịt lau bếp mỗi tuần</label><input id="a1" type="number" min="0" max="30" value="4">
+        <label for="a1">Số lần xịt lau bếp mỗi tuần</label><input id="a1" type="number" min="0" max="30" value="3">
         <label for="a2">Số lần rửa chén mỗi ngày (chiết 50 ml/lần)</label><input id="a2" type="number" min="0" max="10" value="1">
         <label for="a3">Số lần lau nhà mỗi tuần (1 viên/xô 4 lít)</label><input id="a3" type="number" min="0" max="30" value="2">
       </div>
@@ -164,7 +170,7 @@
   </div></section>
 
   <section id="dat-mua" style="background:var(--sf)"><div class="wrap">
-    <h2>Đặt mua SuCleans</h2>
+    <h2>Đặt mua SuClean</h2>
     <div class="shop">
       <div>
         <div id="prods"></div>
@@ -207,7 +213,7 @@
   </div></section>
 </main>
 
-<footer><div class="wrap"><p><strong>SuCleans</strong> — Dự án dự thi UTC2 Innovation and Startup 2026. Sản phẩm mẫu thử nghiệm.</p><p id="contact"></p></div></footer>
+<footer><div class="wrap"><p><strong>SuClean</strong> — Dự án dự thi UTC2 Innovation and Startup 2026. Sản phẩm mẫu thử nghiệm.</p><p id="contact"></p></div></footer>
 
 <!-- Nạp file dữ liệu trước, file xử lý logic sau -->
 <script src="data.js"></script>
