@@ -77,7 +77,6 @@ a { color: inherit; }
 section { padding: 72px 0; }
 
 /* Header & Logo Wordmark */
-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: var(--hd); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ln); }
 .bar { display: flex; align-items: center; gap: 20px; height: 68px; }
 .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
 .logo-wordmark { height: 48px; width: auto; max-width: 220px; object-fit: contain; display: block; transition: filter 0.25s ease; }
@@ -141,7 +140,7 @@ nav a:hover { color: var(--ink); }
 .stage { background: var(--sf); border: 1px solid var(--ln); border-radius: 28px; padding: 20px; text-align: center; }
 .scents { display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; }
 .scents button { font: 500 13px "Be Vietnam Pro", sans-serif; padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--ln); background: var(--bg); color: var(--ink); cursor: pointer; }
-.scents button[aria-pressed="true"] { border-color: var(--fz); background: var(--wt); color: var(--onlm); font-weight: 600; }#glass { width: min(100%, 250px); height: auto; }
+.scents button[aria-pressed="true"] { border-color: var(--fz); background: var(--wt); color: var(--onlm); font-weight: 600; }
 
 #glass { width: min(100%, 250px); height: auto; scroll-margin-top: 90px; }
 .step-dots { display: flex; gap: 6px; justify-content: center; margin: 12px auto 10px; max-width: 240px; }
@@ -283,6 +282,7 @@ footer { border-top: 1px solid var(--ln); padding: 32px 0; color: var(--mu); fon
   .hero, .use, .shop, .grid-3 { grid-template-columns: 1fr; }
   section { padding: 52px 0; }
   header .bar { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 8px; }
+  .scale-tabs { grid-template-columns: repeat(2, 1fr); }
   .logo { gap: 8px; }
   .logo-wordmark { height: 34px; }
   .logo-sub { font-size: 10.5px; padding-left: 8px; max-width: 86px; }
