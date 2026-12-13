@@ -52,10 +52,22 @@ drop.onclick = () => {
   const t0 = Date.now();
   iv = setInterval(() => {
     const elapsed = Date.now() - t0;
-    if (elapsed >= 3500 && elapsed < 3700) { setStep(2); msg.textContent = "2. Bẻ viên nén (nếu không vừa cổ chai)…"; }
-    if (elapsed >= 7000 && elapsed < 7200) { setStep(3); msg.textContent = "3. Thả vào nước…"; }
-    if (elapsed >= 10500 && elapsed < 10700) { setStep(4); msg.textContent = `4. Đậy hờ nắp thoát khí CO₂ khi viên ${currentScent} đang hòa tan…`; }
-    if (elapsed >= 14000 && elapsed < 14200) { setStep(5); msg.textContent = "5. Viên đã tan hết — vặn chặt nắp vòi xịt!"; }
+    if (elapsed >= 3500 && elapsed < 3700) 
+      { 
+        setStep(2); msg.textContent = "2. Bẻ viên nén (nếu không vừa cổ chai)…"; 
+      }
+    if (elapsed >= 7000 && elapsed < 7200) 
+      { 
+        setStep(3); msg.textContent = "3. Thả vào nước…"; 
+      }
+    if (elapsed >= 10500 && elapsed < 10700) 
+      { 
+        setStep(4); msg.textContent = `4. Đậy hờ nắp thoát khí CO₂ khi viên ${currentScent} đang hòa tan…`; 
+      }
+    if (elapsed >= 14000 && elapsed < 14200) 
+      { 
+        setStep(5); msg.textContent = "5. Viên đã tan hết — vặn chặt nắp vòi xịt!"; 
+      }
 
     if (elapsed > 10300 && elapsed < 14000) {
       const c = document.createElementNS(NS, "circle");
@@ -95,7 +107,10 @@ $("#vol").oninput = calcNeed; $("#vol").value = .5; showUse();
 /* 3. Bảng thành phần */
 const tot = ING.reduce((a, x) => a + x[1], 0);
 $("#seg").innerHTML = ING.map(x => `<i style="width:${x[1] / tot * 100}%;background:${x[2]}"></i>`).join("");
-$("#ing").innerHTML = ING.map(x => `<tr><td><span class="dot" style="background:${x[2]}"></span>${x[0]}</td><td>${x[1].toFixed(1).replace(".", ",")} g (${(x[1] / tot * 100).toFixed(1).replace(".", ",")}%)</td><td>${x[3]}</td></tr>`).join("");
+$("#ing").innerHTML = ING.map(x => 
+  `<tr><td><span class="dot" style="background:${x[2]}">
+  </span>${x[0]}</td><td>${x[1].toFixed(1).replace(".", ",")} g 
+  (${(x[1] / tot * 100).toFixed(1).replace(".", ",")}%)</td><td>${x[3]}</td></tr>`).join("");
 
 /* 4. Mô phỏng tác động giảm rác nhựa & vận chuyển theo quy mô */
 const fmtMass = kg => {
@@ -128,7 +143,8 @@ function est(val) {
   const plasticKg = n * 0.042;
   const liquidKg = n * (0.5 - 0.0123);
 
-  $("#e1").innerHTML = `${n.toLocaleString("vi-VN")} viên<small>${n > 0 ? `tương đương ${boxes.toLocaleString("vi-VN")} hộp giấy kraft 6 viên` : "nhập số viên hoặc chọn quy mô bên trái"}</small>`;
+  $("#e1").innerHTML = `${n.toLocaleString("vi-VN")} viên<small>${n > 0 ? 
+    `tương đương ${boxes.toLocaleString("vi-VN")} hộp giấy kraft 6 viên` : "nhập số viên hoặc chọn quy mô bên trái"}</small>`;
   $("#e2").textContent = n > 0
     ? `Thay thế trực tiếp ${n.toLocaleString("vi-VN")} chai dung dịch pha sẵn (500 ml) — không phát sinh vỏ nhựa dùng một lần.`
     : "Nhập số lượng viên bất kỳ để mô phỏng lượng vỏ chai nhựa và chất lỏng vận chuyển cắt giảm.";
@@ -160,11 +176,31 @@ document.querySelectorAll(".presets button").forEach(b => {
 est(4);
 
 /* 5. Giỏ hàng & Đặt mua */
-$("#prods").innerHTML = PRODUCTS.map(p => `<div class="prod"><div><h3 style="font-size:21px">${p.name}</h3><div class="note">${p.desc}</div><strong style="display:inline-block;margin-top:4px">${vnd(p.price)}</strong></div><div class="qty"><button type="button" data-k="${p.id}" data-d="-1" aria-label="Bớt ${p.name}">−</button><span id="q${p.id}" aria-live="polite">0</span><button type="button" data-k="${p.id}" data-d="1" aria-label="Thêm ${p.name}">+</button></div></div>`).join("");
-$("#prods").onclick = e => { const b = e.target.closest("button"); if (!b) return; cart[b.dataset.k] = Math.max(0, Math.min(20, (cart[b.dataset.k] || 0) + +b.dataset.d)); draw(); };
+$("#prods").innerHTML = PRODUCTS.map(p => 
+  `<div class="prod"><div><h3 style="font-size:21px">${p.name}
+  </h3><div class="note">${p.desc}</div><strong style="display:inline-block;margin-top:4px">${vnd(p.price)}
+  </strong></div><div class="qty"><button type="button" data-k="${p.id}" data-d="-1" aria-label="Bớt ${p.name}">−
+  </button><input type="number" id="q${p.id}" data-k="${p.id}" min="0" value="0" aria-label="Số lượng ${p.name}">
+  <button type="button" data-k="${p.id}" data-d="1" aria-label="Thêm ${p.name}">+</button></div></div>`).join("");
+$("#prods").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  cart[b.dataset.k] = Math.max(0, (cart[b.dataset.k] || 0) + +b.dataset.d);
+  draw();
+};
+$("#prods").oninput = e => {
+  const inp = e.target.closest("input");
+  if (!inp) return;
+  cart[inp.dataset.k] = Math.max(0, Math.floor(+inp.value || 0));
+  draw();
+};
 function sum() { return PRODUCTS.reduce((a, p) => a + p.price * (cart[p.id] || 0), 0); }
 function draw() {
-  PRODUCTS.forEach(p => $("#q" + p.id).textContent = cart[p.id] || 0);
+  PRODUCTS.forEach(p => {
+    const el = $("#q" + p.id);
+    if (document.activeElement !== el) el.value = cart[p.id] || 0;
+    el.style.width = `calc(${Math.max(2, String(el.value).length)}ch + 24px)`;
+  });
   const L = PRODUCTS.filter(p => cart[p.id]);
   $("#cnt").textContent = PRODUCTS.reduce((a, p) => a + (cart[p.id] || 0), 0);
   $("#lines").innerHTML = L.length ? L.map(p => `<div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:8px"><span>${p.name} × ${cart[p.id]}</span><span>${vnd(p.price * cart[p.id])}</span></div>`).join("") : '<p class="note">Chưa có sản phẩm. Bấm + để chọn hộp.</p>';

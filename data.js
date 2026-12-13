@@ -39,7 +39,8 @@ const USES = [
 const ING = [
   ["Baking soda (NaHCO₃)", 6.6, "#0E7C86", "Nguồn sinh khí CO₂ khi gặp axit; phần dư (~2,66 g) tạo môi trường kiềm nhẹ hỗ trợ tẩy dầu mỡ."],
   ["Axit citric (C₆H₈O₇)", 3.0, "#F6D02F", "Phản ứng với baking soda tạo bọt sủi giúp viên tan nhanh; hỗ trợ tẩy cặn nước."],
-  ["SLS (Natri lauryl sulfat)", 2.0, "#7FD6CB", "Chất hoạt động bề mặt: tạo bọt, nhũ hóa và kéo dầu mỡ khỏi bề mặt."],
+  ["SLG (Sodium Lauroyl Glutamate)", 1.2, "#4DB6AC", "Chất hoạt động bề mặt dịu nhẹ gốc axit amin (60% hệ làm sạch), giảm kích ứng và giữ ẩm cho da tay."],
+  ["SLS (Natri lauryl sulfat)", 0.8, "#7FD6CB", "Chất hoạt động bề mặt hỗ trợ tạo bọt và nhũ hóa nhanh vết dầu mỡ (40% hệ làm sạch)."],
   ["Tinh dầu tự nhiên", 0.4, "#9BB7C0", "Tạo hương thơm dễ chịu (Sả chanh, Cam hoặc Bưởi)."]
 ];
 
