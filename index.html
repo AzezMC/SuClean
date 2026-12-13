@@ -190,9 +190,9 @@
   <section id="dat-mua" style="background:var(--sf)"><div class="wrap">
     <h2>Đặt mua SuClean</h2>
     <div class="shop">
-      <div>
-        <div id="prods"></div>
-        <form id="f" novalidate class="card" style="margin-top:24px">
+      <div id="prods"></div>
+      <div class="order-box">
+        <form id="f" novalidate class="card">
           <label for="n">Họ và tên</label><input id="n" autocomplete="name"><div class="err" id="en"></div>
           <label for="s">Số điện thoại</label><input id="s" inputmode="tel" autocomplete="tel"><div class="err" id="es"></div>
           <label for="d">Địa chỉ nhận hàng</label><input id="d" autocomplete="street-address"><div class="err" id="ed"></div>
@@ -202,7 +202,7 @@
         </form>
         <div id="done" class="ok" hidden></div>
       </div>
-      <aside class="card" aria-live="polite">
+      <aside class="card cart-box" aria-live="polite">
         <h3 style="font-size:24px;margin-bottom:10px">Giỏ hàng của bạn</h3>
         <div id="lines"></div>
         <div class="out" id="tot" style="margin-top:14px"></div>
