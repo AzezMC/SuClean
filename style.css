@@ -291,6 +291,17 @@ details { border-bottom: 1px solid var(--ln); padding: 14px 0; }
 summary { font-weight: 600; cursor: pointer; }
 details p { margin: 10px 0 0; color: var(--mu); }
 footer { border-top: 1px solid var(--ln); padding: 32px 0; color: var(--mu); font-size: 15px; }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.foot-brand { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.foot-brand .logo-wordmark { height: 38px; }
+.foot-brand a { text-decoration: none; font-weight: 500; color: var(--ink); font-size: 14.5px; }
+.foot-brand a:hover { color: var(--fz); text-decoration: underline; }
+
+@media (max-width: 860px) {
+  .foot { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .foot-brand { align-items: flex-start; }
+}
+
 .ok { border: 2px solid var(--fz); border-radius: 20px; padding: 20px; margin-top: 16px; }
 
 @media (max-width: 860px) {
