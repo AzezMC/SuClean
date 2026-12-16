@@ -196,7 +196,14 @@
           <label for="n">Họ và tên</label><input id="n" autocomplete="name"><div class="err" id="en"></div>
           <label for="s">Số điện thoại</label><input id="s" inputmode="tel" autocomplete="tel"><div class="err" id="es"></div>
           <label for="d">Địa chỉ nhận hàng</label><input id="d" autocomplete="street-address"><div class="err" id="ed"></div>
-          <label for="g">Ghi chú mùi hương / giao hàng (không bắt buộc)</label><textarea id="g" rows="2" placeholder="Ví dụ: Chọn mùi Sả chanh, giao giờ hành chính..."></textarea>
+          <label>Chọn mùi tinh dầu</label>
+          <div class="order-scents" id="orderScents" role="group" aria-label="Chọn mùi tinh dầu đặt hàng">
+            <button type="button" data-scent="Sả chanh" aria-pressed="true">🌿 Sả chanh</button>
+            <button type="button" data-scent="Cam ngọt" aria-pressed="false">🍊 Cam</button>
+            <button type="button" data-scent="Vỏ bưởi" aria-pressed="false">🍈 Bưởi</button>
+          </div>
+          <label for="g">Ghi chú (không bắt buộc)</label>
+          <textarea id="g" rows="2" placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi giao..."></textarea>
           <p class="note" style="margin-top:12px">Cam kết bảo mật: chỉ thu dữ liệu tối thiểu để giao hàng theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15. Bản demo lưu đơn trên trình duyệt.</p>
           <button class="btn p" type="submit">Xác nhận đặt hàng</button><span class="err" id="ec" role="alert" style="margin-left:12px"></span>
         </form>

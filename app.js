@@ -209,25 +209,59 @@ function draw() {
 }
 draw();
 
+let orderScent = "Sả chanh";
+document.querySelectorAll("#orderScents button").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#orderScents button").forEach(b => b.setAttribute("aria-pressed", "false"));
+    btn.setAttribute("aria-pressed", "true");
+    orderScent = btn.dataset.scent;
+  };
+});
+
 $("#f").onsubmit = e => {
-  e.preventDefault(); const v = id => $(id).value.trim(), n = v("#n"), s = v("#s").replace(/[\s.]/g, ""), d = v("#d"); let bad = false;
+  e.preventDefault();
+  const v = id => $(id).value.trim(), n = v("#n"), s = v("#s").replace(/[\s.]/g, ""), d = v("#d");
+  let bad = false;
   const set = (id, t) => { $(id).textContent = t; if (t) bad = true; };
   set("#en", n.length < 2 ? "Nhập họ và tên." : "");
   set("#es", /^(0|\+84)\d{9}$/.test(s) ? "" : "Nhập số điện thoại 10 số, ví dụ 0912345678.");
   set("#ed", d.length < 8 ? "Nhập địa chỉ đầy đủ (số nhà, đường, quận/huyện)." : "");
   set("#ec", sum() ? "" : "Thêm ít nhất một sản phẩm vào giỏ.");
   if (bad) return;
+
   const code = "SC" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + Math.floor(1000 + Math.random() * 9000);
   const lines = PRODUCTS.filter(p => cart[p.id]).map(p => "- " + p.name + " × " + cart[p.id] + " = " + vnd(p.price * cart[p.id]));
-  const text = ["Đơn hàng SuClean: " + code, "Khách: " + n, "SĐT: " + s, "Địa chỉ: " + d, ...lines, "Tổng thanh toán: " + vnd(sum()), v("#g") ? "Ghi chú: " + v("#g") : ""].filter(Boolean).join("\n");
+  const text = [
+    "Đơn hàng SuClean: " + code,
+    "Khách: " + n,
+    "SĐT: " + s,
+    "Địa chỉ: " + d,
+    "Mùi tinh dầu: " + orderScent,
+    ...lines,
+    "Tổng thanh toán: " + vnd(sum()),
+    v("#g") ? "Ghi chú: " + v("#g") : ""
+  ].filter(Boolean).join("\n");
+
   try { const o = JSON.parse(localStorage.getItem("orders") || "[]"); o.push({ code, text }); localStorage.setItem("orders", JSON.stringify(o)); } catch (e) {}
+
   const box = $("#done"); box.hidden = false; box.innerHTML = "";
   const h = document.createElement("h3"); h.style.fontSize = "22px"; h.textContent = "Đã ghi nhận đơn " + code;
-  const ta = document.createElement("textarea"); ta.readOnly = true; ta.rows = 7; ta.value = text; ta.setAttribute("aria-label", "Nội dung đơn");
+  const ta = document.createElement("textarea"); ta.readOnly = true; ta.rows = 8; ta.value = text; ta.setAttribute("aria-label", "Nội dung đơn");
   const cp = document.createElement("button"); cp.className = "btn"; cp.type = "button"; cp.style.marginTop = "10px"; cp.textContent = "Sao chép nội dung đơn";
-  cp.onclick = () => { ta.select(); (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => cp.textContent = "Đã sao chép").catch(() => { document.execCommand && document.execCommand("copy"); }); };
-  box.append(h, ta, cp); box.scrollIntoView({ block: "nearest" });
-  cart = { a: 0, b: 0, c: 0 }; draw(); $("#f").reset();
+  cp.onclick = () => {
+    ta.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
+      .then(() => cp.textContent = "Đã sao chép")
+      .catch(() => { document.execCommand && document.execCommand("copy"); });
+  };
+  box.append(h, ta, cp);
+  box.scrollIntoView({ block: "nearest" });
+
+  cart = { a: 0, b: 0, c: 0 };
+  draw();
+  $("#f").reset();
+  orderScent = "Sả chanh";
+  document.querySelectorAll("#orderScents button").forEach((b, i) => b.setAttribute("aria-pressed", i === 0 ? "true" : "false"));
 };
 
 /* 6. Tra cứu mã lô QR */
